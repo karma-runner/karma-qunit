@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.2.5
+
+* fix: Avoid ES2015 syntax to restore IE11 compat. [#207](https://github.com/karma-runner/karma-qunit/issues/207)
+
 ## v4.2.4
 
 * fix: Correctly fail the run after an unhandled rejection on QUnit 3. [#203](https://github.com/karma-runner/karma-qunit/issues/203)
