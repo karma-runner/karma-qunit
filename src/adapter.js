@@ -56,7 +56,7 @@ function createQUnitStartFn (tc, runnerPassedIn) { // eslint-disable-line no-unu
     // https://github.com/karma-runner/karma-qunit/issues/203
     // https://qunitjs.com/api/callbacks/QUnit.on/#the-error-event
     runner.on('error', function (error) {
-      var msg = `${error.name || 'Error'}: ${error.message || String(error)}`
+      var msg = (error.name || 'Error') + ': ' + (error.message || String(error))
       if (error.stack) {
         msg += '\n' + error.stack + '\n'
       }
