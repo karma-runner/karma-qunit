@@ -52,6 +52,17 @@ function createQUnitStartFn (tc, runnerPassedIn) { // eslint-disable-line no-unu
       })
     })
 
+    // QUnit 3.0+
+    // https://github.com/karma-runner/karma-qunit/issues/203
+    // https://qunitjs.com/api/callbacks/QUnit.on/#the-error-event
+    runner.on('error', function (error) {
+      var msg = `${error.name || 'Error'}: ${error.message || String(error)}`
+      if (error.stack) {
+        msg += '\n' + error.stack + '\n'
+      }
+      tc.error(msg)
+    })
+
     runner.on('testEnd', function (test) {
       var result = {
         description: test.name,
