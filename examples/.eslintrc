@@ -1,5 +1,9 @@
 {
   "env": {
     "qunit": true
+  },
+  "parserOptions": {
+    "sourceType": "script",
+    "ecmaVersion": 5
   }
 }
