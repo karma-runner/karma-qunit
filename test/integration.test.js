@@ -55,6 +55,14 @@ Firefox ERROR
   ReferenceError: boom is not defined
   at test.js:5:1
   @test.js:5:1`],
+  uncaught_error_null: ['examples/uncaught_error_null/karma.conf.js', 1, `
+    START:
+INFO [karma-server]: Karma server started
+INFO [launcher]: Launching browsers FirefoxHeadless with concurrency unlimited
+INFO [launcher]: Starting browser FirefoxHeadless
+INFO [Firefox]: Connected on socket
+Firefox ERROR
+  null`],
   unhandled_rejection: ['examples/unhandled_rejection/karma.conf.js', 1, `
     START:
 INFO [karma-server]: Karma server started

@@ -27,6 +27,18 @@ function createQUnitStartFn (tc, runnerPassedIn) { // eslint-disable-line no-unu
       document.body.appendChild(ui)
     }
 
+    function errorString (error) {
+      // Use String() instead of toString() to handle non-object values like undefined or null.
+      var resultErrorString = String(error)
+      if (resultErrorString.slice(0, 7) === '[object') {
+        // Plain object
+        // Based on https://es5.github.io/#x15.11.4.4
+        return (error.name || 'Error') + (error.message ? ': ' + error.message : '')
+      } else {
+        return resultErrorString
+      }
+    }
+
     runner.begin(function (args) {
       tc.info({ total: args.totalTests })
 
@@ -56,8 +68,8 @@ function createQUnitStartFn (tc, runnerPassedIn) { // eslint-disable-line no-unu
     // https://github.com/karma-runner/karma-qunit/issues/203
     // https://qunitjs.com/api/callbacks/QUnit.on/#the-error-event
     runner.on('error', function (error) {
-      var msg = (error.name || 'Error') + ': ' + (error.message || String(error))
-      if (error.stack) {
+      var msg = errorString(error)
+      if (error && error.stack) {
         msg += '\n' + error.stack + '\n'
       }
       tc.error(msg)
