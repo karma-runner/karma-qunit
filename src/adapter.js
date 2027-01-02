@@ -15,9 +15,45 @@ function createQUnitConfig (karma) { // eslint-disable-line no-unused-vars
 }
 
 function createQUnitStartFn (tc, runnerPassedIn) { // eslint-disable-line no-unused-vars
+  var runner = runnerPassedIn || window.QUnit
+
+  function errorString (error) {
+    // Use String() instead of toString() to handle non-object values like undefined or null.
+    var resultErrorString = String(error)
+    if (resultErrorString.slice(0, 7) === '[object') {
+      // Plain object
+      // Based on https://es5.github.io/#x15.11.4.4
+      return (error.name || 'Error') + (error.message ? ': ' + error.message : '')
+    } else {
+      return resultErrorString
+    }
+  }
+
+  function errorStack (error) {
+    if (!error || !error.stack) {
+      return ''
+    }
+    // Avoid printing the error message twice in Chrome.
+    // Firefox and Safari e.stack starts with frame 0,
+    // but V8/Chrome e.stack starts with the stringified error message.
+    var frames = error.stack.split('\n')
+    var eToString = error.toString()
+    if (eToString && eToString.indexOf(frames[0]) !== -1) {
+      frames.shift()
+    }
+    return '\n' + frames.join('\n') + '\n'
+  }
+
+  // QUnit 3.0+
+  // https://github.com/karma-runner/karma-qunit/issues/203
+  // https://qunitjs.com/api/callbacks/QUnit.on/#the-error-event
+  runner.on('error', function (error) {
+    var msg = errorString(error) + errorStack(error)
+    tc.error(msg)
+  })
+
   return function () {
     var FIXTURE_ID = 'qunit-fixture'
-    var runner = runnerPassedIn || window.QUnit
     var config = (tc.config && tc.config.qunit) || {}
     var qunitOldTimeout = 13
 
@@ -25,18 +61,6 @@ function createQUnitStartFn (tc, runnerPassedIn) { // eslint-disable-line no-unu
       var ui = document.createElement('div')
       ui.id = 'qunit'
       document.body.appendChild(ui)
-    }
-
-    function errorString (error) {
-      // Use String() instead of toString() to handle non-object values like undefined or null.
-      var resultErrorString = String(error)
-      if (resultErrorString.slice(0, 7) === '[object') {
-        // Plain object
-        // Based on https://es5.github.io/#x15.11.4.4
-        return (error.name || 'Error') + (error.message ? ': ' + error.message : '')
-      } else {
-        return resultErrorString
-      }
     }
 
     runner.begin(function (args) {
@@ -62,17 +86,6 @@ function createQUnitStartFn (tc, runnerPassedIn) { // eslint-disable-line no-unu
       tc.complete({
         coverage: window.__coverage__
       })
-    })
-
-    // QUnit 3.0+
-    // https://github.com/karma-runner/karma-qunit/issues/203
-    // https://qunitjs.com/api/callbacks/QUnit.on/#the-error-event
-    runner.on('error', function (error) {
-      var msg = errorString(error)
-      if (error && error.stack) {
-        msg += '\n' + error.stack + '\n'
-      }
-      tc.error(msg)
     })
 
     runner.on('testEnd', function (test) {

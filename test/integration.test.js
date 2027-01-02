@@ -89,7 +89,7 @@ INFO [launcher]: Launching browsers FirefoxHeadless with concurrency unlimited
 INFO [launcher]: Starting browser FirefoxHeadless
 INFO [Firefox]: Connected on socket
 Firefox ERROR
-  Error: rejected outside of any test
+  Error: Outside of any test
   @test.js:1:16`],
   todo: ['examples/todo/karma.conf.js', 0, `
     START:
