@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.2.6
+
+* fix: Report the first instead of last unhandled rejection before `karma.start()`. [#210](https://github.com/karma-runner/karma-qunit/issues/210)
+* fix: Output the actual value when expected value is `undefined`. [#211](https://github.com/karma-runner/karma-qunit/issues/211)
+* fix: Fix crash when reporting `null` or `undefined` rejection reason. [#212](https://github.com/karma-runner/karma-qunit/issues/212)
+
 ## v4.2.5
 
 * fix: Avoid ES2015 syntax to restore IE11 compat. [#207](https://github.com/karma-runner/karma-qunit/issues/207)
