@@ -1,10 +1,11 @@
 {
   "name": "karma-qunit",
-  "version": "4.2.5",
+  "version": "4.2.6",
   "description": "A Karma plugin. Adapter for QUnit testing framework.",
   "main": "lib/index.js",
   "scripts": {
     "build": "grunt build",
+    "changelog": "git log HEAD --format=\"* %s\" --no-merges --not --tags | sort | grep -vE \"^\\* (build|chore|docs?|tests?):\"",
     "lint": "eslint --cache .",
     "lint-fix": "eslint --cache --fix .",
     "unit": "qunit test/",
