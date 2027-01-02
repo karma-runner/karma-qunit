@@ -82,8 +82,12 @@ function createQUnitStartFn (tc, runnerPassedIn) { // eslint-disable-line no-unu
         success: test.status === 'passed' || test.status === 'skipped' || test.status === 'todo',
         skipped: test.status === 'skipped',
         log: (test.errors || []).map(function (details) {
-          var msg = details.message + '\n'
-          if (details.expected !== undefined) {
+          var msg = (details.message || 'failed') + '\n'
+          // Avoid confusing actual/expected in output for pushFailure() or
+          // assert.pushResult() without any actual/expected.
+          // This matches upstream QUnit HtmlReporter and TapReporter.
+          var hasAny = (details.expected !== undefined || details.actual !== undefined)
+          if (hasAny) {
             msg += 'Expected: ' + runner.dump.parse(details.expected) + '\n' + 'Actual: ' + runner.dump.parse(details.actual) + '\n'
           }
           if (details.stack) {
