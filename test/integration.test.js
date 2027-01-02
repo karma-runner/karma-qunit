@@ -34,17 +34,36 @@ INFO [launcher]: Starting browser FirefoxHeadless
 INFO [Firefox]: Connected on socket
   ✖ example
   ✔ it works
+  ✖ values [omit]
+  ✖ values [zero]
+  ✖ values [undefined]
   Finished in
   SUMMARY:
 ✔ 1 test completed
-✖ 1 test failed
+✖ 4 tests failed
   FAILED TESTS:
   ✖ example
   Firefox
   some message
   Expected: true
   Actual: false
-  @test.js:2:10`],
+  @test.js:2:10
+  ✖ values [omit]
+  Firefox
+  boom
+  @test.js:17:10
+  ✖ values [zero]
+  Firefox
+  failed
+  Expected: 0
+  Actual: 42
+  @test.js:21:10
+  ✖ values [undefined]
+  Firefox
+  failed
+  Expected: undefined
+  Actual: 42
+  @test.js:26:10`],
   uncaught_error: ['examples/uncaught_error/karma.conf.js', 1, `
     START:
 INFO [karma-server]: Karma server started
